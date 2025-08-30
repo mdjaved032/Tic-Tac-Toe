@@ -70,4 +70,5 @@ int main()
     currPlayer = (currPlayer == 'X')? playerO : playerX;
   }
   print_board(board);
+  std::cout << "\nThis game ends with a draw.\n";
 }

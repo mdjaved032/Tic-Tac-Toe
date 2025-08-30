@@ -14,6 +14,18 @@ void print_board(const char (&board)[3][3])
   std::cout << " " << board[2][0] << " | " << board[2][1] << " | " << board[2][2] << std::endl;
 }
 
+bool isWinner(const char (&board)[3][3], char currPlayer, int row, int col) {
+  // vertical and horizontal check
+  if (board[row][0] == currPlayer && board[row][1] == currPlayer && board[row][2] == currPlayer) return true;
+  if (board[0][col] == currPlayer && board[1][col] == currPlayer && board[2][col] == currPlayer) return true;
+
+  // diagonal check
+  if ((row == col) && board[0][0] == currPlayer && board[1][1] == currPlayer && board[2][2] == currPlayer) return true;
+  if ((row + col == 2) && board[0][2] == currPlayer && board[1][1] == currPlayer && board[2][0] == currPlayer) return true;
+
+  return false;
+}
+
 int main()
 {
   char board[3][3] = {
@@ -50,6 +62,11 @@ int main()
     }
     
     board[row][col] = currPlayer;
+    if (i >= 4 && isWinner(board, currPlayer, row, col)) {
+      print_board(board);
+      std::cout << "\nPlayer " << currPlayer << " won the game. \n";
+      return 0;
+    }
     currPlayer = (currPlayer == 'X')? playerO : playerX;
   }
   print_board(board);

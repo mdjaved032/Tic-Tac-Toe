@@ -26,3 +26,9 @@ Invalid moves (choosing an occupied cell or out-of-bound input) are not allowed 
 - **Language**: C++  
 - **Compiler**: g++  
 - **Interface**: Command Line (Console)  
+
+## Feature
+- Two player game (player vs player)
+- checks for win after every and check for draw at the end
+- prevent invalid moves (like overwriting a tile or wrong input)
+- Runs in command line
